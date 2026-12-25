@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QTC • WQTC — Paradigme Ternaire Équilibré & Architecture Post-Quantique</title>
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter & JetBrains Mono pour la lisibilité technique -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#06090f',
+            panel: '#0c121e',
+            cyanGlow: '#06b6d4',
+            emeraldGlow: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Arrière-plan subtil avec grille post-quantique et halos lumineux -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(6,182,212,0.12),_transparent_55%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(16,185,129,0.08),_transparent_50%)]"></div>
+    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px); background-size: 40px 40px;"></div>
+  </div>
+
+  <!-- Notification toast discrète (remplace alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900/95 border border-cyan-500/40 text-cyan-200 px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md flex items-center gap-3 text-sm">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span id="toast-message">Action effectuée</span>
+  </div>
+
+  <!-- Barre de navigation supérieure -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/80 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo & Titre court -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/40 flex items-center justify-center shadow-inner group-hover:border-cyan-400 transition">
+          <span class="font-mono font-bold text-xs tracking-tighter text-cyan-300">Q•W</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold tracking-tight text-white text-sm sm:text-base">QTC <span class="text-cyan-400">•</span> WQTC</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 hidden sm:inline">Ternaire Équilibré</span>
+        </div>
+      </a>
+
+      <!-- Liens de navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#hero" class="hover:text-cyan-300 transition">Simulateur</a>
+        <a href="#architecture" class="hover:text-cyan-300 transition">Architecture Duale</a>
+        <a href="#roadmap" class="hover:text-cyan-300 transition">Feuille de route</a>
+        <a href="#transparence" class="hover:text-cyan-300 transition">Transparence</a>
+      </nav>
+
+      <!-- Badge d'état -->
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+          Labo Actif
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- SECTION 1 : EN-TÊTE & HERO + SIMULATEUR DE TRITS -->
+    <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Colonne gauche : Vision et présentation -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono">
+            <span>ÉTATS : -1 · 0 · +1</span>
+            <span class="text-slate-600">|</span>
+            <span>RECHERCHE POST-QUANTIQUE</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            QTC • WQTC — <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">Paradigme Ternaire Équilibré</span> & Architecture Post-Quantique
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Au-delà du binaire classique (<code class="font-mono text-cyan-300 bg-slate-900/90 px-1.5 py-0.5 rounded-md border border-slate-800">0 / 1</code>), notre architecture explore une logique en base 3 équilibrée (<code class="font-mono text-emerald-300 bg-slate-900/90 px-1.5 py-0.5 rounded-md border border-slate-800">-1, 0, +1</code>) alliant un moteur de minage souverain (<strong class="text-white">QTC</strong>) et une vitrine communautaire ouverte sur World Chain (<strong class="text-white">WQTC</strong>).
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#architecture" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-semibold text-sm hover:opacity-95 transition shadow-lg shadow-cyan-500/20">
+              Explorer l'architecture
+            </a>
+            <a href="#roadmap" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-medium text-sm transition">
+              Voir les jalons
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Simulateur interactif de 6 trits équilibrés -->
+        <div class="lg:col-span-5">
+          <div class="bg-panel/90 border border-slate-800/90 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  Simulateur de Trits Équilibrés
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Cliquez sur chaque trit pour basculer entre <span class="text-rose-400 font-mono">-1</span>, <span class="text-slate-300 font-mono">0</span> et <span class="text-emerald-400 font-mono">+1</span></p>
+              </div>
+              <button id="reset-trits" type="button" class="text-xs font-mono px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                RAZ
+              </button>
+            </div>
+
+            <!-- Grille des 6 trits (3^5 à 3^0) -->
+            <div id="trits-grid" class="grid grid-cols-6 gap-2 my-5">
+              <!-- Généré dynamiquement par JS -->
+            </div>
+
+            <!-- Formule de décomposition en temps réel -->
+            <div class="bg-obsidian/90 border border-slate-800/80 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>Expression base 3 :</span>
+                <span id="trit-vector" class="text-cyan-300 font-semibold">[ 0, 0, +1, -1, 0, +1 ]</span>
+              </div>
+              <div id="trit-breakdown" class="text-[11px] font-mono text-slate-400 break-words leading-relaxed">
+                0×243 + 0×81 + 1×27 - 1×9 + 0×3 + 1×1
+              </div>
+              <div class="pt-2 border-t border-slate-800/80 flex items-baseline justify-between">
+                <span class="text-xs text-slate-400">Valeur décimale calculée :</span>
+                <span id="decimal-output" class="text-2xl sm:text-3xl font-mono font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                  +19
+                </span>
+              </div>
+            </div>
+
+            <!-- Raccourcis de pré-réglages pédagogiques -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-500">Préréglages :</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-preset="1,0,-1,1,0,-1" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-300 font-mono border border-slate-700/70 transition">Onde</button>
+                <button type="button" data-preset="1,1,1,1,1,1" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-emerald-300 font-mono border border-slate-700/70 transition">Max (+364)</button>
+                <button type="button" data-preset="-1,-1,-1,-1,-1,-1" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-rose-300 font-mono border border-slate-700/70 transition">Min (-364)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : ARCHITECTURE DUALE (QTC vs WQTC) -->
+    <section id="architecture" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/70">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Séparation des responsabilités</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Architecture Duale : Moteur Souverain & Vitrine Publique</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Une séparation nette entre l'expérimentation algorithmique locale et la présence communautaire sur réseau public.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Carte 1 : Moteur QTC -->
+        <article class="bg-panel/85 border border-cyan-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl hover:border-cyan-400/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                MOTEUR QTC
+              </span>
+              <span class="text-xs font-mono text-slate-400">Laboratoire Souverain</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-3">Le Cœur Algorithmique & Consensus</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Un moteur de validation autonome conçu pour éprouver la comptabilité ternaire, les cycles d'émission et la résilience cryptographique avant tout déploiement définitif.
+            </p>
+
+            <ul class="space-y-3.5 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Registre local SQLite & ternaire :</strong> Suivi granulaire des blocs validés et de l'état de synchronisation.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Émission inspirée de 21M & Halving :</strong> Simulation des paliers de récompense (<code class="font-mono text-cyan-300">50 → 25 QTC</code>) et contrôle de l'offre cumulée.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Ancrage Testnet (Base Sepolia) :</strong> Pont de vérification et réconciliation entre état local et preuves on-chain.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Cap Mainnet Souverain :</strong> Préparation d'une identité finale dédiée pour l'architecture définitive.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>Environnement : Local + Base Sepolia</span>
+            <span class="text-cyan-300">Phase de calibrage</span>
+          </div>
+        </article>
+
+        <!-- Carte 2 : Jeton WQTC -->
+        <article class="bg-panel/85 border border-emerald-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl hover:border-emerald-400/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                JETON WQTC
+              </span>
+              <span class="text-xs font-mono text-slate-400">Vitrine World Chain</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-3">World Quantum Ternary Coin</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Interface communautaire publique déployée sur <strong class="text-white">World Chain</strong> permettant de partager la démarche ternaire et d'observer les interactions de distribution ouverte.
+            </p>
+
+            <!-- Encadré contrat avec bouton copier -->
+            <div class="bg-obsidian/90 border border-slate-800 rounded-xl p-3.5 mb-6">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                <span>Adresse du contrat ERC-20 (World Chain)</span>
+                <span class="font-mono text-emerald-400">Vérifiable</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <code id="contract-address" class="font-mono text-xs sm:text-sm text-slate-200 truncate">0xe8B7a876a9fAa14B83c026C69d391E57f8b71288</code>
+                <button id="copy-contract-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-medium transition flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                  </svg>
+                  <span id="copy-btn-text">Copier</span>
+                </button>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                <span><strong class="text-white">Standard ERC-20 ouvert :</strong> Consultation publique des détenteurs et des transferts sur Worldscan.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                <span><strong class="text-white">Écosystème communautaire :</strong> Suivi pédagogique de la distribution et des mécaniques de pool.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+            <a href="https://worldscan.org/token/0xe8B7a876a9fAa14B83c026C69d391E57f8b71288" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-300 hover:text-emerald-200 transition">
+              <span>Ouvrir sur Worldscan</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+            <span class="text-xs font-mono text-slate-400">Vitrine active</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : FEUILLE DE ROUTE & JALONS -->
+    <section id="roadmap" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/70">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Progression méthodique</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Feuille de route & Jalons d'Architecture</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Une avancée par étapes maîtrisées, du logiciel de consensus jusqu'à l'exploration matérielle.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        <!-- Phase 1 -->
+        <div class="bg-panel/90 border border-cyan-500/40 rounded-2xl p-6 relative shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300">PHASE 01</span>
+            <span class="text-xs font-mono text-cyan-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              En cours
+            </span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Moteur logiciel QTC, Synchro & Halving</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Validation bloc par bloc en local, réconciliation automatique des états entre le registre SQLite et le testnet Base Sepolia, et test grandeur nature du premier palier de halving.
+          </p>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="bg-panel/90 border border-emerald-500/30 rounded-2xl p-6 relative shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">PHASE 02</span>
+            <span class="text-xs font-mono text-emerald-400">Déployé</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Vitrine communautaire WQTC & Flux</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Animation de la vitrine ERC-20 sur World Chain, observation de la distribution ouverte, étude des mécaniques de liquidité et expérimentation des flux continus.
+          </p>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-6 relative shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">PHASE 03</span>
+            <span class="text-xs font-mono text-slate-400">Horizon R&D</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Évolution matérielle & Mainnet Souverain</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Transposition de la logique ternaire équilibrée vers des architectures matérielles dédiées (FPGA) et lancement du réseau principal sous son identité définitive.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : LIENS & TRANSPARENCE -->
+    <section id="transparence" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 border-t border-slate-800/70">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+          <div>
+            <h2 class="text-lg font-bold text-white">Explorateurs & Références Techniques</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Accès direct aux données publiques vérifiables sur la blockchain.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://worldscan.org/token/0xe8B7a876a9fAa14B83c026C69d391E57f8b71288" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono transition">
+              Worldscan · Jeton WQTC ↗
+            </a>
+            <a href="https://worldscan.org/address/0xe8B7a876a9fAa14B83c026C69d391E57f8b71288" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono transition">
+              Contrat 0xe8B7...1288 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Mention sobre et claire de transparence -->
+        <div class="flex items-start gap-3.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 font-mono font-bold">
+            !
+          </div>
+          <div>
+            <p class="text-slate-200 font-medium mb-1">Cadre Expérimental & Mention de Transparence</p>
+            <p>
+              <strong>QTC</strong> et <strong>WQTC</strong> sont des initiatives indépendantes de recherche, d'architecture logicielle et d'expérimentation communautaire autour de la logique ternaire équilibrée (<code class="font-mono text-slate-300">-1, 0, +1</code>) et des concepts post-quantiques. Les outils, registres de test et contrats associés sont présentés à titre expérimental et éducatif : aucune promesse de rendement, de valorisation financière ou de liquidité n'est formulée, et rien sur cette page ne constitue un conseil en investissement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian/90 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-mono">
+      <span>QTC • WQTC — Architecture Ternaire Équilibrée</span>
+      <span>-1 · 0 · +1</span>
+    </div>
+  </footer>
+
+  <!-- Logique JavaScript interactive (Simulateur de Trits + Copie Presse-papiers) -->
+  <script>
+    (function () {
+      // État initial des 6 trits (du poids fort 3^5 = 243 au poids faible 3^0 = 1)
+      let trits = [0, 0, 1, -1, 0, 1];
+      const weights = [243, 81, 27, 9, 3, 1];
+
+      const gridEl = document.getElementById('trits-grid');
+      const vectorEl = document.getElementById('trit-vector');
+      const breakdownEl = document.getElementById('trit-breakdown');
+      const outputEl = document.getElementById('decimal-output');
+      const resetBtn = document.getElementById('reset-trits');
+      const copyBtn = document.getElementById('copy-contract-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      const contractAddressEl = document.getElementById('contract-address');
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      // Affichage d'une notification discrète
+      function showToast(message) {
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('translate-y-20', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-20', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      // Cycle d'un trit au clic : -1 -> 0 -> +1 -> -1
+      function cycleTrit(index) {
+        if (trits[index] === -1) trits[index] = 0;
+        else if (trits[index] === 0) trits[index] = 1;
+        else trits[index] = -1;
+        renderTrits();
+      }
+
+      // Rendu visuel et calcul mathématique du ternaire équilibré
+      function renderTrits() {
+        gridEl.innerHTML = '';
+        let total = 0;
+        const terms = [];
+        const formattedVector = [];
+
+        trits.forEach((val, idx) => {
+          const weight = weights[idx];
+          total += val * weight;
+
+          const label = val === 1 ? '+1' : val === -1 ? '-1' : '0';
+          formattedVector.push(label);
+
+          if (idx === 0) {
+            terms.push(`${val}×${weight}`);
+          } else {
+            const sign = val < 0 ? '-' : '+';
+            terms.push(`${sign} ${Math.abs(val)}×${weight}`);
+          }
+
+          // Style dynamique selon l'état du trit (-1, 0, +1)
+          let stateClasses = 'bg-slate-900/90 border-slate-700/80 text-slate-300 hover:border-slate-500';
+          if (val === 1) {
+            stateClasses = 'bg-emerald-500/15 border-emerald-400/60 text-emerald-300 shadow-md shadow-emerald-500/10';
+          } else if (val === -1) {
+            stateClasses = 'bg-rose-500/15 border-rose-400/60 text-rose-300 shadow-md shadow-rose-500/10';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex flex-col items-center justify-center py-3 px-1 rounded-xl border font-mono transition transform active:scale-95 ${stateClasses}`;
+          btn.setAttribute('aria-label', `Trit poids ${weight}, valeur ${label}`);
+          btn.innerHTML = `
+            <span class="text-base sm:text-lg font-bold">${label}</span>
+            <span class="text-[10px] opacity-70 mt-1">×${weight}</span>
+          `;
+          btn.addEventListener('click', () => cycleTrit(idx));
+          gridEl.appendChild(btn);
+        });
+
+        vectorEl.textContent = `[ ${formattedVector.join(', ')} ]`;
+        breakdownEl.textContent = terms.join(' ');
+        outputEl.textContent = total > 0 ? `+${total}` : `${total}`;
+      }
+
+      // Bouton remise à zéro
+      resetBtn.addEventListener('click', () => {
+        trits = [0, 0, 0, 0, 0, 0];
+        renderTrits();
+        showToast('Registre ternaire remis à zéro');
+      });
+
+      // Boutons de préréglages
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parsed = btn.getAttribute('data-preset').split(',').map(Number);
+          if (parsed.length === 6) {
+            trits = parsed;
+            renderTrits();
+          }
+        });
+      });
+
+      // Copie fiable de l'adresse du contrat (compatible iFrame / mobile)
+      copyBtn.addEventListener('click', () => {
+        const address = contractAddressEl.textContent.trim();
+        const tempInput = document.createElement('textarea');
+        tempInput.value = address;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyBtnText.textContent = 'Copié !';
+          showToast('Adresse du contrat WQTC copiée');
+          setTimeout(() => {
+            copyBtnText.textContent = 'Copier';
+          }, 2000);
+        } catch (err) {
+          showToast('Impossible de copier automatiquement');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Initialisation au chargement
+      renderTrits();
+    })();
+  </script>
+</body>
+</html>
