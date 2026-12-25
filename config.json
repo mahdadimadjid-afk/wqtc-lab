@@ -1,0 +1,22 @@
+{
+  "token": {
+    "symbol": "WQTC",
+    "standard": "ERC-20",
+    "network": "World Chain Mainnet",
+    "chainId": 480,
+    "maxSupply": "100000000000",
+    "contractAddress": "0xe8B7a876a9fAa14B83c026C69d391E57f8b71288",
+    "status": "mainnet"
+  },
+  "qtcEngine": {
+    "status": "testnet",
+    "repoVisibility": "private",
+    "bridgeReady": false
+  },
+  "app": {
+    "title": "QTC • WQTC · Le Terminal Ternaire",
+    "entryFile": "index.html",
+    "chapters": 5,
+    "puzzles": 15
+  }
+}
