@@ -240,5 +240,65 @@ function initMining(storageKey){
 
 initMining('wqtc_labo_quantique_github');
 </script>
+      <!-- Synchronisation Firebase Firestore en temps réel (compteur mondial partagé) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getFirestore,
+            doc,
+            onSnapshot,
+            updateDoc,
+            increment
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAaKXR4OsfPAneU0dh3Jhq9UvRATloifh8",
+            authDomain: "wqtc-lab-live.firebaseapp.com",
+            projectId: "wqtc-lab-live",
+            storageBucket: "wqtc-lab-live.firebasestorage.app",
+            messagingSenderId: "92471026366",
+            appId: "1:92471026366:web:fe7556ebb4c56b704e34ef"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const statsRef = doc(db, "wqtc", "stats");
+
+            // Écoute en direct : met à jour le compteur pour tout le monde
+            onSnapshot(statsRef, (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+                if (typeof state !== "undefined") {
+                    if (typeof data.block === "number") state.block = data.block;
+                    if (typeof data.totalQtn === "number") state.totalQtn = data.totalQtn;
+                    if (typeof data.qubitBlocks === "number") state.qubitBlocks = data.qubitBlocks;
+                    if (typeof data.qutritBlocks === "number") state.qutritBlocks = data.qutritBlocks;
+                    if (typeof updateUI === "function") updateUI();
+                }
+            }, (err) => {
+                console.warn("Firebase écoute erreur :", err);
+            });
+
+            // Incrémente le compteur mondial à chaque bloc miné
+            if (typeof completeBlock === "function") {
+                const originalCompleteBlock = completeBlock;
+                window.completeBlock = async function (mode, valLabel) {
+                    const { reward } = getEraStats();
+                    await originalCompleteBlock(mode, valLabel);
+                    try {
+                        await updateDoc(statsRef, {
+                            block: increment(1),
+                            totalQtn: increment(Number(reward.toFixed(4)))
+                        });
+                    } catch (e) {
+                        console.warn("Impossible de synchroniser le bloc :", e);
+                    }
+                };
+            }
+        } catch (err) {
+            console.warn("Initialisation Firebase échouée :", err);
+        }
+                       </script>
 </body>
 </html>
