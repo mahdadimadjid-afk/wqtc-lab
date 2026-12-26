@@ -98,6 +98,20 @@
             Au-delà du binaire classique (<code class="font-mono text-cyan-300 bg-slate-900/90 px-1.5 py-0.5 rounded-md border border-slate-800">0 / 1</code>), notre architecture explore une logique en base 3 équilibrée (<code class="font-mono text-emerald-300 bg-slate-900/90 px-1.5 py-0.5 rounded-md border border-slate-800">-1, 0, +1</code>) alliant un moteur de minage souverain (<strong class="text-white">QTC</strong>) et une vitrine communautaire ouverte sur World Chain (<strong class="text-white">WQTC</strong>).
           </p>
 
+          <!-- Bandeau compteur mondial Firebase en direct -->
+          <div class="inline-flex flex-wrap items-center gap-4 px-4 py-3 rounded-xl bg-panel/90 border border-emerald-500/30 shadow-lg">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Blocs minés en direct</span>
+            </div>
+            <span id="live-blocks" class="text-lg font-mono font-bold text-emerald-300">33</span>
+            <span class="text-slate-700">|</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">QTN simulés</span>
+              <span id="live-qtn" class="text-lg font-mono font-bold text-cyan-300">10,89</span>
+            </div>
+          </div>
+
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="#architecture" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-semibold text-sm hover:opacity-95 transition shadow-lg shadow-cyan-500/20">
               Explorer l'architecture
@@ -496,6 +510,42 @@
       // Initialisation au chargement
       renderTrits();
     })();
+  </script>
+
+  <!-- Synchronisation Firebase Firestore en temps réel (compteur mondial partagé) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAaKXR4OsfPAneU0dh3Jhq9UvRATloifh8",
+      authDomain: "wqtc-lab-live.firebaseapp.com",
+      projectId: "wqtc-lab-live",
+      storageBucket: "wqtc-lab-live.firebasestorage.app",
+      messagingSenderId: "92471026366",
+      appId: "1:92471026366:web:fe7556ebb4c56b704e34ef"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const statsRef = doc(db, "wqtc", "stats");
+      const liveBlocksEl = document.getElementById("live-blocks");
+      const liveQtnEl = document.getElementById("live-qtn");
+
+      onSnapshot(statsRef, (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (typeof data.block === "number" && liveBlocksEl) {
+          liveBlocksEl.textContent = data.block.toLocaleString("fr-FR");
+        }
+        if (typeof data.totalQtn === "number" && liveQtnEl) {
+          liveQtnEl.textContent = data.totalQtn.toFixed(2).replace(".", ",");
+        }
+      });
+    } catch (err) {
+      console.warn("Firebase erreur :", err);
+    }
   </script>
 </body>
 </html>
